@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selfie Camera</title>
+</head>
+<body style="text-align:center;font-family:Arial">
+  <h2>Take a Selfie 📸</h2>
+  <p>Your camera will only open with your permission.</p>
+  <video id="camera" autoplay playsinline></video>
+  <br><br>
+  <button id="start">Open Camera</button>
+  <button id="take">Take Selfie</button>
+  <canvas id="photo" hidden></canvas>
+  <p id="status"></p>
+
+<script>
+const video = document.getElementById('camera');
+const canvas = document.getElementById('photo');
+
+document.getElementById('start').onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" }
+    });
+    video.srcObject = stream;
+  } catch {
+    document.getElementById('status').textContent =
+      "Camera permission was not granted.";
+  }
+};
+
+document.getElementById('take').onclick = () => {
+  if (!video.srcObject) return;
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  document.getElementById('status').textContent =
+    "Selfie taken. You can review it before sharing.";
+};
+</script>
+</body>
+</html>
